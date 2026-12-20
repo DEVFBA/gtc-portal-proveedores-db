@@ -21,56 +21,57 @@ Date:		29/08/2021
 Example:
 
 
-			EXEC spCat_Vendors_CRUD_Records	@pvOptionCRUD		= 'C', 
-											@pvIdCountry		= 'MEX',
-											@pvName				= 'Vendor SA de CV',
-											@pvTaxId			= 'RFCCLIENTE12',
-											@pvStreet			= 'AV. Reforma',
-											@pvState			= '222',
-											@pvPhone1			= '555500000',
-											@pvPhone2			= '555500001',
-											@pvWebPage			= 'Vendor.com',
-											@pbStatus			= 1,
-											@pvUser				= 'AZEPEDA', 
-											@pvIP				= '192.168.1.254'
+			EXEC spCat_Vendors_CRUD_Records	@pvOptionCRUD			 'C', 
+											@pvIdCountry			= 'MEX',
+											@pvName					= 'Vendor SA de CV',
+											@pvTaxId				= 'RFCCLIENTE12',
+											@pvStreet				= 'AV. Reforma',
+											@pvState				= '222',
+											@pvPhone1				= '555500000',
+											@pvPhone2				= '555500001',
+											@pvWebPage				= 'Vendor.com',
+											@pbStatus				= 1,
+											@pvUser					= 'AZEPEDA', 
+											@pvIP					= '192.168.1.254',
+											@pbValidateCartaPorte 	= 0
 			
 			EXEC spCat_Vendors_CRUD_Records @pvOptionCRUD = 'R'
 			EXEC spCat_Vendors_CRUD_Records @pvOptionCRUD = 'R', @piIdVendor = 3			
 			EXEC spCat_Vendors_CRUD_Records @pvOptionCRUD = 'R', @pvName = 'vendor'
 			
-			EXEC spCat_Vendors_CRUD_Records	@pvOptionCRUD = 'U', 
-											@piIdVendor = 3, 	
-											@pvIdCountry		= 'MEX',
-											@pvName				= 'Vendors SA de CV',
-											@pvTaxId			= 'RFCCLIENTE12',
-											@pvStreet			= 'AV. Reforma',
-											@pvState			= 'MEX',
-											@pvPhone1			= '555500000',
-											@pvPhone2			= '555500001',
-											@pvWebPage			= 'Vendor.com',
-											@pbStatus			= 1,
-											@pvUser				= 'AZEPEDA', 
-											@pvIP				= '192.168.1.254'
+			EXEC spCat_Vendors_CRUD_Records	@pvOptionCRUD 			= 'U', 
+											@piIdVendor 			= 3, 	
+											@pvIdCountry			= 'MEX',
+											@pvName					= 'Vendors SA de CV',
+											@pvTaxId				= 'RFCCLIENTE12',
+											@pvStreet				= 'AV. Reforma',
+											@pvState				= 'MEX',
+											@pvPhone1				= '555500000',
+											@pvPhone2				= '555500001',
+											@pvWebPage				= 'Vendor.com',
+											@pbStatus				= 1,
+											@pvUser					= 'AZEPEDA', 
+											@pvIP					= '192.168.1.254',
+											@pbValidateCartaPorte 	= 0
 			
-
 			EXEC spCat_Vendors_CRUD_Records @pvOptionCRUD = 'D' 
-
 
 */
 CREATE PROCEDURE [dbo].spCat_Vendors_CRUD_Records
-@pvOptionCRUD		Varchar(1),
-@piIdVendor			Int			 = -1,
-@pvIdCountry		Varchar(50)  = '',	
-@pvName				Varchar(255) = '',
-@pvTaxId			Varchar(20)  = '',
-@pvStreet			Varchar(100) = '',
-@pvState			Varchar(50)  = '',
-@pvPhone1			Varchar(20)  = '',
-@pvPhone2			Varchar(20)  = '',
-@pvWebPage			Varchar(255) = '',
-@pbStatus			Bit			 = 1,
-@pvUser				Varchar(50)  = '',
-@pvIP				Varchar(20)  = ''
+@pvOptionCRUD			Varchar(1),
+@piIdVendor				Int			 	= -1,
+@pvIdCountry			Varchar(50)  	= '',	
+@pvName					Varchar(255) 	= '',
+@pvTaxId				Varchar(20)  	= '',
+@pvStreet				Varchar(100) 	= '',
+@pvState				Varchar(50)  	= '',
+@pvPhone1				Varchar(20)  	= '',
+@pvPhone2				Varchar(20)  	= '',
+@pvWebPage				Varchar(255) 	= '',
+@pbStatus				Bit			 	= 1,
+@pvUser					Varchar(50)  	= '',
+@pvIP					Varchar(20)  	= '',
+@pbValidateCartaPorte 	Bit         	= 0
 WITH ENCRYPTION AS
 
 SET NOCOUNT ON
@@ -84,7 +85,7 @@ BEGIN TRY
 	DECLARE @vDescription		Varchar(255)	= 'Cat_Vendors - ' + @vDescOperationCRUD 
 	DECLARE @iCode				Int				= dbo.fnGetCodes(@pvOptionCRUD)	
 	DECLARE @vExceptionMessage	Varchar(MAX)	= ''
-	DECLARE @vExecCommand		Varchar(Max)	= "EXEC spCat_Vendors_CRUD_Records @pvOptionCRUD =  '" + ISNULL(@pvOptionCRUD,'NULL') + "', @piIdVendor = '" + ISNULL(CAST(@piIdVendor AS VARCHAR),'NULL') + "', @pvIdCountry = '" + ISNULL(@pvIdCountry,'NULL') + "', @pvName = '" + ISNULL(@pvName,'NULL') + "', @pvTaxId = '" + ISNULL(@pvTaxId,'NULL') + "', @pvStreet = '" + ISNULL(@pvStreet,'NULL') + "', @pvState = '" + ISNULL(@pvState,'NULL') + "', @pvPhone1 = '" + ISNULL(@pvPhone1,'NULL') + "', @pvPhone2 = '" + ISNULL(@pvPhone2,'NULL') + "', @pvWebPage = '" + ISNULL(@pvWebPage,'NULL') + "', @pbStatus = '" + ISNULL(CAST(@pbStatus AS VARCHAR),'NULL') + "', @pvUser = '" + ISNULL(@pvUser,'NULL') + "', @pvIP = '" + ISNULL(@pvIP,'NULL') + "'"
+	DECLARE @vExecCommand		Varchar(Max)	= "EXEC spCat_Vendors_CRUD_Records @pvOptionCRUD =  '" + ISNULL(@pvOptionCRUD,'NULL') + "', @piIdVendor = '" + ISNULL(CAST(@piIdVendor AS VARCHAR),'NULL') + "', @pvIdCountry = '" + ISNULL(@pvIdCountry,'NULL') + "', @pvName = '" + ISNULL(@pvName,'NULL') + "', @pvTaxId = '" + ISNULL(@pvTaxId,'NULL') + "', @pvStreet = '" + ISNULL(@pvStreet,'NULL') + "', @pvState = '" + ISNULL(@pvState,'NULL') + "', @pvPhone1 = '" + ISNULL(@pvPhone1,'NULL') + "', @pvPhone2 = '" + ISNULL(@pvPhone2,'NULL') + "', @pvWebPage = '" + ISNULL(@pvWebPage,'NULL') + "', @pbStatus = '" + ISNULL(CAST(@pbStatus AS VARCHAR),'NULL') + "', @pbValidateCartaPorte = '" + ISNULL(CAST(@pbValidateCartaPorte AS VARCHAR),'NULL') + "', @pvUser = '" + ISNULL(@pvUser,'NULL') + "', @pvIP = '" + ISNULL(@pvIP,'NULL') + "'"
 	--------------------------------------------------------------------
 	--Create Records
 	--------------------------------------------------------------------
@@ -113,7 +114,8 @@ BEGIN TRY
 					[Status],
 					Modify_By,
 					Modify_Date,
-					Modify_IP)
+					Modify_IP,
+					Carta_Porte_Validation)
 
 			VALUES (@piIdVendor,
 					@pvIdCountry,
@@ -127,7 +129,8 @@ BEGIN TRY
 					@pbStatus,
 					@pvUser,
 					GETDATE(),
-					@pvIP)
+					@pvIP,
+					@pbValidateCartaPorte)
 		END
 	END
 	--------------------------------------------------------------------
@@ -145,6 +148,7 @@ BEGIN TRY
 				Phone_1,
 				Phone_2,
 				Web_Page,
+				Vendor.Carta_Porte_Validation,
 				Vendor.[Status],
 				Vendor.Modify_By,
 				Vendor.Modify_Date,
@@ -167,18 +171,19 @@ BEGIN TRY
 	BEGIN
 	
 		UPDATE Cat_Vendors
-		SET 	Id_Country		= @pvIdCountry,
-				[Name]			= @pvName,
-				Tax_Id			= @pvTaxId,
-				Street			= @pvStreet,
-				[State]			= @pvState,
-				Phone_1			= @pvPhone1,
-				Phone_2			= @pvPhone2,
-				Web_Page		= @pvWebPage,
-				[Status]		= @pbStatus,
-				Modify_By		= @pvUser,
-				Modify_Date		= GETDATE(),
-				Modify_IP		= @pvIP
+		SET 	Id_Country				= @pvIdCountry,
+				[Name]					= @pvName,
+				Tax_Id					= @pvTaxId,
+				Street					= @pvStreet,
+				[State]					= @pvState,
+				Phone_1					= @pvPhone1,
+				Phone_2					= @pvPhone2,
+				Web_Page				= @pvWebPage,
+				[Status]				= @pbStatus,
+				Modify_By				= @pvUser,
+				Modify_Date				= GETDATE(),
+				Modify_IP				= @pvIP,
+				Carta_Porte_Validation 	= @pbValidateCartaPorte
 		WHERE 
 		Id_Vendor		= @piIdVendor
 		
